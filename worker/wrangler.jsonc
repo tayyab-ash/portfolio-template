@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "portfolio-ask",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  // Serve on portfolio-ask.<subdomain>.workers.dev. No per-version preview URLs: only the live version answers.
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": {
+    // Any Gemini model ID from Google's model list. Change it here, then redeploy.
+    "GEMINI_MODEL": "gemini-3.5-flash-lite",
+    // Sites allowed to call the Worker. Add your preview domains if you need them.
+    "ALLOWED_ORIGINS": "https://www.example.com,https://example.com,http://localhost:5173,http://localhost:5174",
+  },
+  // Per-visitor limit: 8 questions a minute. Remove this block if your plan rejects it;
+  // the Worker skips the check when the binding is missing.
+  "ratelimits": [{ "name": "RATE_LIMITER", "namespace_id": "1001", "simple": { "limit": 8, "period": 60 } }],
+}
