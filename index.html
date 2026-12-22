@@ -7,7 +7,16 @@
     <meta name="description" content="{{description}}" />
     <meta name="author" content="{{author}}" />
     <meta name="theme-color" content="#0B0D10" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="color-scheme" content="dark light" />
+    <!-- Apply the saved theme before the first paint, so light-theme visitors see no dark flash. -->
+    <script>
+      try {
+        if (localStorage.getItem("theme") === "light") {
+          document.documentElement.dataset.theme = "light";
+          document.querySelector('meta[name="theme-color"]').setAttribute("content", "#f6f7f9");
+        }
+      } catch {}
+    </script>
     <link rel="canonical" href="{{url}}" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

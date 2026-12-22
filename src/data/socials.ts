@@ -7,7 +7,7 @@
 /** Public email. Used in the footer, contact page, CTAs, and the contact form fallback. */
 export const email: string | null = "hello@example.com";
 
-export type SocialId = "github" | "linkedin";
+export type SocialId = "blog" | "github" | "linkedin";
 
 export interface SocialLink {
   id: SocialId;
@@ -16,6 +16,12 @@ export interface SocialLink {
 }
 
 export const socialLinks: SocialLink[] = [
+  {
+    // Also linked in the header. No blog? Set `url` to null, or delete this entry and the header link.
+    id: "blog",
+    label: "Blog",
+    url: "https://blog.example.com",
+  },
   {
     id: "github",
     label: "GitHub",

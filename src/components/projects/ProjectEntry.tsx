@@ -88,7 +88,15 @@ function ProjectLinks({ project }: { project: Project }) {
   );
 }
 
-export function ProjectEntry({ project, index }: { project: Project; index: number }) {
+interface ProjectEntryProps {
+  project: Project;
+  index: number;
+  /** "h1" on the project's own page, "h2" inside a list. */
+  headingLevel?: "h1" | "h2";
+}
+
+export function ProjectEntry({ project, index, headingLevel = "h2" }: ProjectEntryProps) {
+  const Heading = headingLevel;
   const number = String(index + 1).padStart(2, "0");
   const titleId = `${project.slug}-title`;
 
@@ -106,9 +114,9 @@ export function ProjectEntry({ project, index }: { project: Project; index: numb
             {number}
           </p>
           {project.kicker && <p className="label-mono mt-6 text-accent">{project.kicker}</p>}
-          <h2 id={titleId} className={`heading text-3xl sm:text-[2.1rem] ${project.kicker ? "mt-3" : "mt-6"}`}>
+          <Heading id={titleId} className={`heading text-3xl sm:text-[2.1rem] ${project.kicker ? "mt-3" : "mt-6"}`}>
             {project.name}
-          </h2>
+          </Heading>
 
           <dl className="label-mono mt-6 grid grid-cols-[4.5rem_1fr] gap-x-4 gap-y-2.5">
             <dt className="text-faint">Type</dt>

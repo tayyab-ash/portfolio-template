@@ -5,6 +5,7 @@ import { defineConfig, type Plugin } from "vite";
 import tailwindcss from "@tailwindcss/vite";
 import { profile, site } from "./src/data/profile.ts";
 import { navItems } from "./src/lib/navigation.ts";
+import { projects } from "./src/data/projects.ts";
 
 function escapeHtml(value: string): string {
   return value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -12,7 +13,7 @@ function escapeHtml(value: string): string {
 
 /**
  * Fills index.html's {{tokens}} from src/data/profile.ts, and generates robots.txt and sitemap.xml
- * from the same data, so the domain and name are written in one place.
+ * (every page plus every project page) from the same data, so the domain and name are written in one place.
  */
 function siteFiles(): Plugin {
   const tokens: Record<string, string> = {
@@ -28,6 +29,7 @@ function siteFiles(): Plugin {
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     ...navItems.map((item) => `  <url><loc>${site.url}${item.to}</loc></url>`),
+    ...projects.map((project) => `  <url><loc>${site.url}/work/${project.slug}</loc></url>`),
     "</urlset>",
     "",
   ].join("\n");

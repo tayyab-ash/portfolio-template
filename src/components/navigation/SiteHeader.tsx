@@ -5,6 +5,7 @@ import { getSocial } from "../../data/socials";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { AvailabilityIndicator } from "../ui/AvailabilityIndicator";
 import { GithubIcon } from "../ui/BrandIcons";
+import { ThemeSwitch } from "../ui/ThemeSwitch";
 import { DevTodo } from "../ui/DevTodo";
 import { ExternalLink } from "../ui/ExternalLink";
 import { Wordmark } from "../ui/Wordmark";
@@ -15,6 +16,7 @@ export function SiteHeader() {
   const isDesktop = useMediaQuery("(min-width: 768px)");
   const open = menuOpen && !isDesktop;
   const github = getSocial("github");
+  const blog = getSocial("blog");
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-canvas/85 backdrop-blur-md">
@@ -59,10 +61,18 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-5">
           <AvailabilityIndicator className="hidden lg:flex" />
+          {blog.url && (
+            <ExternalLink
+              href={blog.url}
+              className="label-mono hidden text-muted transition-colors duration-200 hover:text-fg md:block"
+            >
+              {blog.label} <span aria-hidden="true">↗</span>
+            </ExternalLink>
+          )}
           {github.url ? (
             <ExternalLink
               href={github.url}
-              className="hidden size-11 items-center justify-center text-muted transition-colors duration-200 hover:text-fg md:flex"
+              className="-mx-2.5 hidden size-11 items-center justify-center text-muted transition-colors duration-200 hover:text-fg md:flex"
               aria-label="GitHub profile"
             >
               <GithubIcon size={17} />
@@ -72,6 +82,7 @@ export function SiteHeader() {
               <DevTodo>GitHub URL</DevTodo>
             </span>
           )}
+          <ThemeSwitch />
           <MobileMenuButton open={open} onToggle={() => setMenuOpen((v) => !v)} />
         </div>
       </div>

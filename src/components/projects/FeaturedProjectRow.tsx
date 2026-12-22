@@ -14,7 +14,7 @@ export function FeaturedProjectRow({ project, index }: FeaturedProjectRowProps) 
   return (
     <Reveal as="li" delay={index * 0.06} className="border-b border-line">
       <Link
-        to={`/work#${project.slug}`}
+        to={`/work/${project.slug}`}
         aria-label={`${project.name}: read project notes`}
         className="group -mx-5 grid gap-x-8 gap-y-4 px-5 py-8 transition-colors duration-300 hover:bg-surface/70 sm:-mx-8 sm:px-8 md:grid-cols-12 md:py-10 lg:-mx-12 lg:px-12"
       >

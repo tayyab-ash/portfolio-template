@@ -87,6 +87,124 @@
 }
 
 /* ---------------------------------------------------------------------------
+   Themes
+   Dark is the default (the tokens above). The light theme swaps the same tokens
+   when <html data-theme="light">; components never need to know which is active.
+--------------------------------------------------------------------------- */
+:root {
+  /* RGB channels for the background grid and ruler lines. */
+  --grid-ink: 231 233 237;
+}
+
+:root[data-theme="light"] {
+  --color-canvas: #f6f7f9;
+  --color-surface: #eceef2;
+  --color-surface-2: #e3e6eb;
+  --color-line: #dde1e7;
+  --color-line-strong: #c4cad3;
+  --color-fg: #14171c;
+  --color-muted: #4b5260;
+  --color-faint: #687080;
+  /* Lime is unreadable on white, so text and highlights use a deeper green. */
+  --color-accent: #4d7c0f;
+  --color-accent-ink: #ffffff;
+  --color-danger: #c2410c;
+  --grid-ink: 20 23 28;
+  color-scheme: light;
+}
+
+/* Box-by-box theme switch (lib/theme.ts). The new theme shows only through a mask of grid boxes
+   drawn each frame, so both snapshots skip the default cross-fade and blend normally, and the
+   transition is held open for the length of the wave (TOTAL_MS in theme.ts). */
+:root.theme-tiles::view-transition-old(root),
+:root.theme-tiles::view-transition-new(root) {
+  mix-blend-mode: normal;
+}
+
+:root.theme-tiles::view-transition-old(root) {
+  animation: none;
+}
+
+:root.theme-tiles::view-transition-new(root) {
+  animation: theme-hold 0.8s linear;
+}
+
+@keyframes theme-hold {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* The switch sits above the reveal as its own layer. Inside the page it would stay frozen until a box
+   uncovered it, and most of the icon's spin would be missed. */
+:root.theme-tiles .theme-switch {
+  view-transition-name: theme-switch;
+}
+
+:root.theme-tiles::view-transition-old(theme-switch) {
+  display: none;
+}
+
+:root.theme-tiles::view-transition-new(theme-switch) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Theme icon: a moon that turns into a sun (components/ui/ThemeSwitch.tsx). */
+.theme-icon {
+  transition: rotate 0.65s cubic-bezier(0.45, 0, 0.2, 1);
+}
+
+.theme-icon[data-sun] {
+  rotate: 360deg;
+}
+
+.theme-icon-disc,
+.theme-icon-bite,
+.theme-icon-rays {
+  transform-origin: 12px 12px;
+  transition:
+    transform 0.5s cubic-bezier(0.45, 0, 0.2, 1),
+    opacity 0.2s ease;
+}
+
+.theme-icon[data-sun] .theme-icon-disc {
+  transform: scale(0.5);
+}
+
+.theme-icon[data-sun] .theme-icon-bite {
+  transform: translate(14px, -14px);
+}
+
+.theme-icon-rays {
+  opacity: 0;
+  transform: scale(0.4);
+}
+
+/* The rays come out last, once the disc is nearly round. */
+.theme-icon[data-sun] .theme-icon-rays {
+  opacity: 1;
+  transform: scale(1);
+  transition-delay: 0.25s;
+}
+
+/* Fallback for browsers without View Transitions: colours cross-fade (see lib/theme.ts). */
+:root.theme-transition,
+:root.theme-transition *:not(.theme-icon, .theme-icon *),
+:root.theme-transition *::before,
+:root.theme-transition *::after {
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease,
+    fill 0.3s ease,
+    stroke 0.3s ease !important;
+}
+
+/* ---------------------------------------------------------------------------
    Base
 --------------------------------------------------------------------------- */
 @layer base {
@@ -171,11 +289,11 @@
 --------------------------------------------------------------------------- */
 @utility tech-grid {
   background-image:
-    radial-gradient(circle at 0.5px 0.5px, rgb(231 233 237 / 0.2) 1px, transparent 1.5px),
-    linear-gradient(to right, rgb(231 233 237 / 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(231 233 237 / 0.04) 1px, transparent 1px),
-    linear-gradient(to right, rgb(231 233 237 / 0.018) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(231 233 237 / 0.018) 1px, transparent 1px);
+    radial-gradient(circle at 0.5px 0.5px, rgb(var(--grid-ink) / 0.2) 1px, transparent 1.5px),
+    linear-gradient(to right, rgb(var(--grid-ink) / 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--grid-ink) / 0.04) 1px, transparent 1px),
+    linear-gradient(to right, rgb(var(--grid-ink) / 0.018) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--grid-ink) / 0.018) 1px, transparent 1px);
   background-size:
     var(--grid-major) var(--grid-major),
     var(--grid-major) var(--grid-major),
@@ -188,8 +306,8 @@
 
 @utility ruler-ticks {
   background-image:
-    linear-gradient(to bottom, rgb(231 233 237 / 0.22) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(231 233 237 / 0.1) 1px, transparent 1px);
+    linear-gradient(to bottom, rgb(var(--grid-ink) / 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--grid-ink) / 0.1) 1px, transparent 1px);
   background-size:
     10px var(--grid-major),
     5px var(--grid-minor);

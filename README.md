@@ -1,6 +1,6 @@
 # Portfolio template
 
-A fast, dark, engineering-flavoured portfolio for developers, with an optional **AI Assistant** that answers visitors' questions about you from your own data.
+A fast, engineering-flavoured portfolio for developers, in dark and light, with an optional **AI Assistant** that answers visitors' questions about you from your own data.
 
 ![Share card](public/og.png)
 
@@ -11,7 +11,9 @@ React 19 · TypeScript · Vite · Tailwind CSS 4 · React Router · Motion · Lu
 ## Features
 
 - **Data-driven:** everything personal lives in `src/data/`. Components never hard-code content.
-- **Pages:** Home, Work (roles and project write-ups), Stack (tools by proficiency), Contact, and a 404.
+- **Pages:** Home, Work (an index of projects and roles), a page per project, Stack (tools by proficiency), Contact, and a 404.
+- **Project pages:** each project has its own page at `/work/<slug>` with the write-up, step-by-step flows drawn from plain text, and an image gallery.
+- **Dark and light themes:** one button switches them, and the new theme appears box by box along the background grid. The choice is remembered, with no flash on load.
 - **AI Assistant:** a frosted terminal in the hero (a floating button on phones). Visitors ask questions and get streamed answers generated only from your data. Your API key stays on the server.
 - **Contact form:** validation with React Hook Form and Zod. Sends to Formspree or any JSON endpoint, or falls back to the visitor's email app.
 - **Motion with restraint:** page fades, staggered reveals, light parallax, all turned off for `prefers-reduced-motion`.
@@ -44,7 +46,7 @@ All content is in `src/data/`:
 | `src/data/pages.ts`             | Page and section copy: headings, intros, page descriptions                                              |
 | `src/data/projects.ts`          | Projects and roles shown on Work and the home page                                                      |
 | `src/data/stack.ts`             | Tools, proficiency levels (primary, working, familiar) and engineering principles                       |
-| `src/data/socials.ts`           | Email, GitHub, LinkedIn                                                                                 |
+| `src/data/socials.ts`           | Email, blog, GitHub, LinkedIn                                                                           |
 | `src/data/assistant.ts`         | Wording of the AI Assistant terminal: title bar, intro, placeholder, help text, suggested questions     |
 | `src/data/assistant-private.ts` | Extra facts and rules only the AI Assistant knows. Read by the Worker only, never bundled into the site |
 
@@ -52,17 +54,27 @@ Then:
 
 1. **Share card:** `public/og.png` is the image link previews show. Open `http://localhost:5173/og.html` on the dev server and screenshot the 1200×630 card (or run headless Chrome with `--window-size=1200,630 --screenshot`).
 2. **Icons:** `public/favicon.svg` and `public/apple-touch-icon.png` (`scripts/render-og.js` draws the touch icon).
-3. **Colours and fonts:** the design tokens are at the top of `src/styles/index.css`.
+3. **Colours and fonts:** the design tokens are at the top of `src/styles/index.css`. The light theme's colours are under "Themes" in the same file. If you change `--color-canvas`, change it in `src/lib/theme.ts` and `index.html` too, for the browser's address bar.
 4. **Credit link:** the footer's small "Rev" date links back to this template. Keep it if you'd like, or set `site.templateUrl` to `null` in `profile.ts`.
 
 Conventions:
 
 - **`null` means "not provided yet".** Null links, outcomes, years and roles are hidden in production. During `npm run dev`, a dashed amber `TODO` marker shows where something is missing.
 - **Projects** with `draft: true` show a badge during development until you've checked the copy. Optional `media` is an image (in `public/projects/`, with `width` and `height` to avoid layout shift) or a diagram component registered in `src/components/projects/ProjectMedia.tsx`.
+- **Flows:** add `flows` to a project to draw a step-by-step diagram. Each step is a `label` and an optional `detail`.
+- **Gallery:** add images or diagrams to a project's `gallery`. Projects without any show "Currently no images available". Set `job: true` on a role to leave the gallery out.
 - **Featured projects:** the first three with `featured: true` appear on the home page.
 - **Stack lists** are sorted primary first, then working, then familiar. Order within a level follows the file.
 - **Category filters** on `/work` appear once there are 5+ projects in more than one category.
 - **The hero headline** takes `text` plus an `emphasis` substring that gets the accent underline.
+
+## Theme switch
+
+- **Grid or fade:** `THEME_TRANSITION` in `src/lib/theme.ts` is `"grid"` (box by box) or `"smooth"` (a plain colour fade).
+- **Order of the boxes:** `REVEAL_PATTERN` in `src/lib/themeReveal.ts`: `switch`, `center`, `diamond`, `diagonal`, `scanline`, `rain`, `spiral`, `checkerboard`, `clusters` or `random`.
+- **How each box appears:** `REVEAL_STYLE` in the same file: `grow`, `corner` or `flip`.
+
+Set either of the last two to `"surprise"` for a different one each time. Visitors who prefer reduced motion get an instant switch, and browsers without View Transitions get the fade.
 
 ## AI Assistant (optional, free tier)
 
@@ -137,9 +149,9 @@ src/
     ui/           buttons, tags, section scaffolding, icons
   data/           all editable content
   hooks/          media queries, reduced motion, page meta, local time
-  lib/            navigation, contact and assistant clients
+  lib/            navigation, theme, contact and assistant clients
   og/             the share-card artboard (og.html)
-  pages/          Home, Work, Stack, Contact, NotFound
+  pages/          Home, Work, Project, Stack, Contact, NotFound
   styles/         design tokens and global CSS
 worker/           optional Cloudflare Worker for the AI Assistant
 ```

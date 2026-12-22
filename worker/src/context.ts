@@ -54,6 +54,10 @@ function projectsSection(): string {
       p.role && `Role: ${p.role}`,
       `What ${he} did:\n${bullets(p.contributions)}`,
       `Challenges:\n${bullets(p.challenges)}`,
+      ...(p.flows ?? []).map(
+        (flow) =>
+          `Flow, ${flow.title}: ${flow.steps.map((step) => (step.detail ? `${step.label} (${step.detail})` : step.label)).join(" → ")}`,
+      ),
       p.outcome && `Outcome: ${p.outcome}`,
       `Stack: ${p.stack.join(", ")}`,
       links.length > 0 ? links.join("\n") : p.linkNote,

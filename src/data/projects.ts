@@ -33,11 +33,21 @@ export type ProjectMedia =
       caption?: string;
     };
 
+/** A step-by-step flow (a request lifecycle, a user journey), drawn as connected boxes. */
+export interface ProjectFlow {
+  title: string;
+  steps: { label: string; detail?: string }[];
+  caption?: string;
+}
+
 export interface Project {
+  /** The project's address: /work/slug */
   slug: string;
   name: string;
   /** Shown above the name when this entry is a job rather than a standalone product. */
   kicker?: string;
+  /** A role at a company rather than a standalone project. Job pages have no gallery. */
+  job?: boolean;
   /** One or two sentences. Used in lists and on the home page. */
   summary: string;
   category: ProjectCategory;
@@ -58,7 +68,12 @@ export interface Project {
   repositories?: { label: string; href: string }[];
   /** Shown instead of links when the code or deployment can't be public. */
   linkNote?: string;
+  /** Main image or diagram, shown with the write-up. */
   media?: ProjectMedia;
+  /** More images and diagrams, shown in a gallery on the project's own page. */
+  gallery?: ProjectMedia[];
+  /** Step-by-step flows, written as text and drawn on the project's own page. */
+  flows?: ProjectFlow[];
   featured: boolean;
   /** Marks unverified copy with a badge during local development. */
   draft: boolean;
@@ -69,6 +84,7 @@ export const projects: Project[] = [
     slug: "northwind-analytics",
     name: "Northwind Labs",
     kicker: "Current job",
+    job: true,
     summary:
       "Full-stack engineer on a B2B analytics product: dashboards that stay fast as customers' data grows, and the API behind them.",
     category: "full-stack",
@@ -120,6 +136,16 @@ export const projects: Project[] = [
       diagram: "saml-sso",
       caption: "SP-initiated SSO. The same sign-in can start at the identity provider.",
     },
+    flows: [
+      {
+        title: "Removing someone's access",
+        steps: [
+          { label: "Admin", detail: "Disables the user once" },
+          { label: "Identity provider", detail: "Ends their session" },
+          { label: "Connected apps", detail: "Refuse the next sign-in" },
+        ],
+      },
+    ],
     featured: true,
     draft: false,
   },
@@ -146,6 +172,19 @@ export const projects: Project[] = [
     stack: ["Node.js", "TypeScript", "PostgreSQL", "Redis", "Stripe"],
     links: { live: null, source: null },
     linkNote: "Employer product. No public repository.",
+    flows: [
+      {
+        title: "Life of a payment",
+        steps: [
+          { label: "Deposit", detail: "Held when the booking is made" },
+          { label: "Webhook", detail: "Checked, then applied once" },
+          { label: "Capture", detail: "Taken when the stay starts" },
+          { label: "Payout", detail: "Sent to the host" },
+          { label: "Reconciliation", detail: "Compared with the provider's report" },
+        ],
+        caption: "A failed step goes to a queue for review instead of being lost.",
+      },
+    ],
     featured: true,
     draft: false,
   },
@@ -165,6 +204,16 @@ export const projects: Project[] = [
     outcome: null,
     stack: ["React", "Vite", "IndexedDB"],
     links: { live: null, source: "https://github.com/example/feed-reader" },
+    gallery: [
+      {
+        type: "image",
+        src: "/projects/sample-feed-reader.svg",
+        alt: "Placeholder for a screenshot: folders on the left, a list of articles, and the open article.",
+        width: 1600,
+        height: 1000,
+        caption: "Sample image. Replace it with your own screenshots.",
+      },
+    ],
     featured: false,
     draft: false,
   },
