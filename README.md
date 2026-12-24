@@ -70,9 +70,11 @@ Conventions:
 
 ## Theme switch
 
-- **Grid or fade:** `THEME_TRANSITION` in `src/lib/theme.ts` is `"grid"` (box by box) or `"smooth"` (a plain colour fade).
-- **Order of the boxes:** `REVEAL_PATTERN` in `src/lib/themeReveal.ts`: `switch`, `center`, `diamond`, `diagonal`, `scanline`, `rain`, `spiral`, `checkerboard`, `clusters` or `random`.
-- **How each box appears:** `REVEAL_STYLE` in the same file: `grow`, `corner` or `flip`.
+The animation comes from the [grid-theme-reveal](https://www.npmjs.com/package/grid-theme-reveal) package. Its settings are at the top of `src/lib/theme.ts`:
+
+- **Grid or fade:** `THEME_TRANSITION` is `"grid"` (box by box) or `"fade"` (a plain colour fade).
+- **Order of the boxes:** `REVEAL_PATTERN`: `switch`, `center`, `diamond`, `diagonal`, `scanline`, `rain`, `spiral`, `checkerboard`, `clusters` or `random`.
+- **How each box appears:** `REVEAL_STYLE`: `grow`, `corner` or `flip`.
 
 Set either of the last two to `"surprise"` for a different one each time. Visitors who prefer reduced motion get an instant switch, and browsers without View Transitions get the fade.
 
